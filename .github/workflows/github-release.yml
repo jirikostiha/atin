@@ -23,7 +23,6 @@ jobs:
       dotnet-version: "10.0.x"
       ref: ${{ inputs.tag || github.ref_name }}
       artifacts: true
-      binaries-path: artf/Atin/bin
 
   docs:
     needs: build
@@ -43,7 +42,7 @@ jobs:
       contents: write
     with:
       tag: ${{ inputs.tag || github.ref_name }}
-      product-name: Atin
+      attach-binaries: false # a library: the NuGet package carries the binaries
 
   # Local reusable so job_workflow_ref stays jirikostiha/atin/.github/workflows/nuget-publish.yml,
   # matching the nuget.org trust policy. A cross-repo reusable would break OIDC (see PIPE-02).
