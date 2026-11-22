@@ -51,6 +51,8 @@ jobs:
     needs: build
     permissions:
       contents: read
-      checks: write # nested build job in nuget-publish.yml publishes test results
+      checks: write # required statically by the (skipped) build job in nuget-publish.yml
       id-token: write
     uses: ./.github/workflows/nuget-publish.yml
+    with:
+      reuse-artifacts: true # push the packages built above, not a second build
