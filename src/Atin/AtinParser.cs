@@ -8,7 +8,7 @@ namespace Atin;
 public static class AtinParser
 {
     // Matches a unit letter (W/D/H/M/S, case-insensitive) followed by its digits.
-    private static readonly Regex _regex = new(@"([WwDdHhMmSs])(\d+)", RegexOptions.Compiled);
+    private static readonly Regex s_regex = new(@"([WwDdHhMmSs])(\d+)", RegexOptions.Compiled);
 
     /// <summary>Parses a time string and returns the equivalent <see cref="TimeSpan"/>.</summary>
     /// <param name="input">A string representing time intervals (e.g. "W2D3H4").</param>
@@ -54,7 +54,7 @@ public static class AtinParser
             return false;
         }
 
-        var matches = _regex.Matches(input);
+        var matches = s_regex.Matches(input);
         if (matches.Count == 0)
             return false;
 
