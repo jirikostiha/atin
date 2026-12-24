@@ -33,6 +33,38 @@ public class TimeSpanExtensionsTests
     }
 
     [Fact]
+    public void ToAtin_BeyondInt32Seconds()
+    {
+        TimeSpan timeSpan = TimeSpan.FromSeconds(2147483648);
+
+        string result = timeSpan.ToAtin();
+
+        Assert.Equal("W3550D5H3M14S8", result);
+    }
+
+    [Fact]
+    public void ToAtin_OneTickBeforeFullSecond_NotRoundedUp()
+    {
+        TimeSpan timeSpan = TimeSpan.FromDays(14000) - TimeSpan.FromTicks(1);
+
+        string result = timeSpan.ToAtin();
+
+        Assert.Equal("W1999D6H23M59S59", result);
+    }
+
+    [Fact]
+    public void RoundTo_ExceedsTimeSpanRange_Exception()
+    {
+        Assert.Throws<OverflowException>(() => TimeSpan.MaxValue.RoundTo(TimeSpan.FromMinutes(5)));
+    }
+
+    [Fact]
+    public void RoundUp_ExceedsTimeSpanRange_Exception()
+    {
+        Assert.Throws<OverflowException>(() => TimeSpan.MaxValue.RoundUp(TimeSpan.FromMinutes(5)));
+    }
+
+    [Fact]
     public void RoundTo_M5()
     {
         var subInterval = TimeSpan.FromMinutes(5);

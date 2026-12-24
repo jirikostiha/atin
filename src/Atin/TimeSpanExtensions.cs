@@ -71,7 +71,7 @@ public static class TimeSpanExtensions
     /// <returns>The rounded <see cref="TimeSpan"/>.</returns>
     public static TimeSpan RoundTo(this TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long ticks = (timeSpan.Ticks + subInterval.Ticks / 2) / subInterval.Ticks * subInterval.Ticks;
+        long ticks = checked(timeSpan.Ticks + subInterval.Ticks / 2) / subInterval.Ticks * subInterval.Ticks;
         return TimeSpan.FromTicks(ticks);
     }
 
@@ -91,7 +91,7 @@ public static class TimeSpanExtensions
     /// <returns>The rounded-up <see cref="TimeSpan"/>.</returns>
     public static TimeSpan RoundUp(this TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long ticks = (timeSpan.Ticks + subInterval.Ticks - 1) / subInterval.Ticks * subInterval.Ticks;
+        long ticks = checked(timeSpan.Ticks + subInterval.Ticks - 1) / subInterval.Ticks * subInterval.Ticks;
         return TimeSpan.FromTicks(ticks);
     }
 }
