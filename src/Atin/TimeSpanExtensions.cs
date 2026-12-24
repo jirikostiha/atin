@@ -11,7 +11,7 @@ public static class TimeSpanExtensions
     /// The format includes weeks (W), days (D), hours (H), minutes (M), and seconds (S).
     /// </summary>
     /// <param name="timeSpan">The <see cref="TimeSpan"/> instance to convert.</param>
-    /// <returns>A string representing the time span in the "Atin" format (e.g., "W2D3H4M5S").</returns>
+    /// <returns>A string representing the time span in the "Atin" format (e.g., "W2D3H4M5S6").</returns>
     public static string ToAtin(this TimeSpan timeSpan)
     {
         long totalSeconds = timeSpan.Ticks / TimeSpan.TicksPerSecond;
