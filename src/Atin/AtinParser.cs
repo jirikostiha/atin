@@ -7,8 +7,10 @@ namespace Atin;
 /// <summary>Parses alphanumeric time interval notation (e.g. "W1D2H3M4S5") into <see cref="TimeSpan"/>.</summary>
 public static class AtinParser
 {
-    // Matches a unit letter (W/D/H/M/S, case-insensitive) followed by its digits.
-    private static readonly Regex s_regex = new(@"([WwDdHhMmSs])(\d+)", RegexOptions.Compiled);
+    // Matches the whole input: unit letters (W/D/H/M/S, case-insensitive), each followed by its digits.
+    private static readonly Regex s_regex = new(@"^(?:([WwDdHhMmSs])(\d+))+$", RegexOptions.Compiled);
+
+    private static readonly long s_maxSeconds = TimeSpan.MaxValue.Ticks / TimeSpan.TicksPerSecond;
 
     /// <summary>Parses a time string and returns the equivalent <see cref="TimeSpan"/>.</summary>
     /// <param name="input">A string representing time intervals (e.g. "W2D3H4").</param>
@@ -54,17 +56,20 @@ public static class AtinParser
             return false;
         }
 
-        var matches = s_regex.Matches(input);
-        if (matches.Count == 0)
+        var match = s_regex.Match(input);
+        if (!match.Success)
             return false;
 
+        var units = match.Groups[1].Captures;
+        var quantities = match.Groups[2].Captures;
+
         long totalSeconds = 0;
-        foreach (Match match in matches)
+        for (int i = 0; i < units.Count; i++)
         {
-            if (!int.TryParse(match.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity))
+            if (!int.TryParse(quantities[i].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity))
                 return false;
 
-            var unit = match.Groups[1].Value[0];
+            var unit = units[i].Value[0];
             var unitSeconds = unit switch
             {
                 'W' or 'w' => 604800L,
@@ -83,9 +88,11 @@ public static class AtinParser
             }
 
             totalSeconds += quantity * unitSeconds;
+            if (totalSeconds > s_maxSeconds)
+                return false;
         }
 
-        result = TimeSpan.FromSeconds(totalSeconds);
+        result = TimeSpan.FromTicks(totalSeconds * TimeSpan.TicksPerSecond);
         return true;
     }
 }

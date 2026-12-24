@@ -125,4 +125,39 @@ public class AtinParserTests
 
         Assert.False(AtinParser.TryParse(input, out _));
     }
+
+    [Theory]
+    [InlineData("1H2")]
+    [InlineData("H2X3")]
+    public void TryParse_UnknownCharacterBetweenUnits_False(string input)
+    {
+        Assert.False(AtinParser.TryParse(input, out _));
+    }
+
+    [Fact]
+    public void Parse_UnknownCharacterBetweenUnits_Exception()
+    {
+        Assert.Throws<ArgumentException>(() => AtinParser.Parse("H2X3"));
+    }
+
+    [Fact]
+    public void TryParse_ExceedsTimeSpanRange_False()
+    {
+        Assert.False(AtinParser.TryParse("W9999999", out _));
+    }
+
+    [Fact]
+    public void Parse_ExceedsTimeSpanRange_Exception()
+    {
+        Assert.Throws<ArgumentException>(() => AtinParser.Parse("W9999999"));
+    }
+
+    [Fact]
+    public void Parse_LargestWholeSeconds_Exact()
+    {
+        TimeSpan result = AtinParser.Parse("W1525028D3H2M48S5");
+
+        TimeSpan expected = new(10675199, 2, 48, 5);
+        Assert.Equal(expected, result);
+    }
 }
