@@ -7,13 +7,13 @@ namespace Atin;
 /// <summary>Parses alphanumeric time interval notation (e.g. "W1D2H3M4S5") into <see cref="TimeSpan"/>.</summary>
 public static class AtinParser
 {
-    // Matches the whole input: unit letters (W/D/H/M/S, case-insensitive), each followed by its digits.
-    private static readonly Regex s_regex = new(@"^(?:([WwDdHhMmSs])(\d+))+$", RegexOptions.Compiled);
+    // Matches the whole input: unit letters (W/D/H/M/S, case-insensitive), each followed by its digits, with optional spaces between them.
+    private static readonly Regex s_regex = new(@"^(?:(?:(?<=\d) +)?([WwDdHhMmSs])(\d+))+$", RegexOptions.Compiled);
 
     private static readonly long s_maxSeconds = TimeSpan.MaxValue.Ticks / TimeSpan.TicksPerSecond;
 
     /// <summary>Parses a time string and returns the equivalent <see cref="TimeSpan"/>.</summary>
-    /// <param name="input">A string representing time intervals (e.g. "W2D3H4").</param>
+    /// <param name="input">A string representing time intervals (e.g. "W2D3H4" or "W2 D3 H4").</param>
     /// <returns>A <see cref="TimeSpan"/> representing the total time.</returns>
     /// <exception cref="ArgumentNullException">The input is null.</exception>
     /// <exception cref="ArgumentException">The input format is invalid.</exception>

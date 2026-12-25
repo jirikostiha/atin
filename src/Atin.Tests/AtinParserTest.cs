@@ -168,4 +168,16 @@ public class AtinParserTests
         Assert.False(AtinParser.TryParse("W9223372036854775807", out _));
         Assert.False(AtinParser.TryParse("S922337203685S1", out _));
     }
+
+    [Theory]
+    [InlineData("H2 M3", true)]
+    [InlineData("H2  M3", true)]
+    [InlineData(" H2M3", false)]
+    [InlineData("H2M3 ", false)]
+    [InlineData("H 2M3", false)]
+    public void TryParse_SpacesOnlyBetweenUnits(string input, bool expected)
+    {
+        Assert.Equal(expected, AtinParser.TryParse(input, out var result));
+        Assert.Equal(expected ? new TimeSpan(2, 3, 0) : TimeSpan.Zero, result);
+    }
 }

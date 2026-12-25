@@ -25,7 +25,7 @@ The library targets `netstandard2.0`, so it can be consumed from .NET Framework,
 
 ## Features
 
-- **Parse ATIN to `TimeSpan`** — `AtinParser.Parse` / `AtinParser.TryParse` convert a string representation (weeks, days, hours, minutes, seconds) into a `TimeSpan`.
+- **Parse ATIN to `TimeSpan`** — `AtinParser.Parse` / `AtinParser.TryParse` convert a string representation (weeks, days, hours, minutes, seconds) into a `TimeSpan`. Spaces between the units are allowed.
 - **Format `TimeSpan` to ATIN** — the `ToAtin` extension method converts a `TimeSpan` into the ATIN string form.
 - **Rounding helpers** — `RoundTo` / `RoundDown` / `RoundUp` extensions on `TimeSpan` and `DateTimeOffset`.
 
