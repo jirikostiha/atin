@@ -66,7 +66,7 @@ public static class AtinParser
         long totalSeconds = 0;
         for (int i = 0; i < units.Count; i++)
         {
-            if (!int.TryParse(quantities[i].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity))
+            if (!long.TryParse(quantities[i].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity))
                 return false;
 
             var unit = units[i].Value[0];
@@ -87,9 +87,10 @@ public static class AtinParser
                 return false;
             }
 
-            totalSeconds += quantity * unitSeconds;
-            if (totalSeconds > s_maxSeconds)
+            if (quantity > (s_maxSeconds - totalSeconds) / unitSeconds)
                 return false;
+
+            totalSeconds += quantity * unitSeconds;
         }
 
         result = TimeSpan.FromTicks(totalSeconds * TimeSpan.TicksPerSecond);

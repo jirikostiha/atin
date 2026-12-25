@@ -160,4 +160,12 @@ public class AtinParserTests
         TimeSpan expected = new(10675199, 2, 48, 5);
         Assert.Equal(expected, result);
     }
+
+    [Fact]
+    public void Parse_QuantityBeyondInt32_FitsTheTimeSpan()
+    {
+        Assert.Equal(TimeSpan.FromSeconds(3_000_000_000), AtinParser.Parse("S3000000000"));
+        Assert.False(AtinParser.TryParse("W9223372036854775807", out _));
+        Assert.False(AtinParser.TryParse("S922337203685S1", out _));
+    }
 }
