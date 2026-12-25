@@ -12,8 +12,12 @@ public static class TimeSpanExtensions
     /// </summary>
     /// <param name="timeSpan">The <see cref="TimeSpan"/> instance to convert.</param>
     /// <returns>A string representing the time span in the "Atin" format (e.g., "W2D3H4M5S6").</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The time span is negative, which the format cannot express.</exception>
     public static string ToAtin(this TimeSpan timeSpan)
     {
+        if (timeSpan < TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(nameof(timeSpan), timeSpan, "A negative time span has no Atin format.");
+
         long totalSeconds = timeSpan.Ticks / TimeSpan.TicksPerSecond;
 
         // Calculate weeks, days, hours, minutes, and seconds from the total seconds.

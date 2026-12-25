@@ -119,4 +119,10 @@ public class TimeSpanExtensionsTests
         Assert.Equal(TimeSpan.FromTicks(0), TimeSpan.FromTicks(1).RoundTo(TimeSpan.FromTicks(3)));
         Assert.Equal(TimeSpan.FromTicks(3), TimeSpan.FromTicks(2).RoundTo(TimeSpan.FromTicks(3)));
     }
+
+    [Fact]
+    public void ToAtin_NegativeInterval_Exception()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => TimeSpan.FromSeconds(-5).ToAtin());
+    }
 }
