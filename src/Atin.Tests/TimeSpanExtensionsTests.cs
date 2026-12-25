@@ -96,4 +96,27 @@ public class TimeSpanExtensionsTests
 
         Assert.Equal(new TimeSpan(5, 15, 00), result);
     }
+
+    [Theory]
+    [InlineData(-7, -5, -10, -5)]
+    [InlineData(-8, -10, -10, -5)]
+    [InlineData(-10, -10, -10, -10)]
+    [InlineData(-1, 0, -5, 0)]
+    public void Round_NegativeInterval(int minutes, int nearest, int down, int up)
+    {
+        var interval = TimeSpan.FromMinutes(minutes);
+        var subInterval = TimeSpan.FromMinutes(5);
+
+        Assert.Equal(TimeSpan.FromMinutes(nearest), interval.RoundTo(subInterval));
+        Assert.Equal(TimeSpan.FromMinutes(down), interval.RoundDown(subInterval));
+        Assert.Equal(TimeSpan.FromMinutes(up), interval.RoundUp(subInterval));
+    }
+
+    [Fact]
+    public void RoundTo_Midpoint_RoundsUp()
+    {
+        Assert.Equal(TimeSpan.FromMinutes(10), TimeSpan.FromMinutes(5).RoundTo(TimeSpan.FromMinutes(10)));
+        Assert.Equal(TimeSpan.FromTicks(0), TimeSpan.FromTicks(1).RoundTo(TimeSpan.FromTicks(3)));
+        Assert.Equal(TimeSpan.FromTicks(3), TimeSpan.FromTicks(2).RoundTo(TimeSpan.FromTicks(3)));
+    }
 }

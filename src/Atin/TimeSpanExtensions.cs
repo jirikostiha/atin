@@ -71,8 +71,10 @@ public static class TimeSpanExtensions
     /// <returns>The rounded <see cref="TimeSpan"/>.</returns>
     public static TimeSpan RoundTo(this TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long ticks = checked(timeSpan.Ticks + subInterval.Ticks / 2) / subInterval.Ticks * subInterval.Ticks;
-        return TimeSpan.FromTicks(ticks);
+        long excess = Excess(timeSpan, subInterval);
+        return excess < subInterval.Ticks - subInterval.Ticks / 2
+            ? timeSpan - TimeSpan.FromTicks(excess)
+            : timeSpan + TimeSpan.FromTicks(subInterval.Ticks - excess);
     }
 
     /// <summary>Rounds the <see cref="TimeSpan"/> value down to the nearest interval.</summary>
@@ -81,8 +83,7 @@ public static class TimeSpanExtensions
     /// <returns>The rounded-down <see cref="TimeSpan"/>.</returns>
     public static TimeSpan RoundDown(this TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long ticks = timeSpan.Ticks / subInterval.Ticks * subInterval.Ticks;
-        return TimeSpan.FromTicks(ticks);
+        return timeSpan - TimeSpan.FromTicks(Excess(timeSpan, subInterval));
     }
 
     /// <summary>Rounds the <see cref="TimeSpan"/> value up to the nearest interval.</summary>
@@ -91,7 +92,14 @@ public static class TimeSpanExtensions
     /// <returns>The rounded-up <see cref="TimeSpan"/>.</returns>
     public static TimeSpan RoundUp(this TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long ticks = checked(timeSpan.Ticks + subInterval.Ticks - 1) / subInterval.Ticks * subInterval.Ticks;
-        return TimeSpan.FromTicks(ticks);
+        long excess = Excess(timeSpan, subInterval);
+        return excess == 0 ? timeSpan : timeSpan + TimeSpan.FromTicks(subInterval.Ticks - excess);
+    }
+
+    // Ticks above the closest lower multiple of the interval; the remainder operator alone gives a negative value for a negative time span.
+    private static long Excess(TimeSpan timeSpan, TimeSpan subInterval)
+    {
+        long remainder = timeSpan.Ticks % subInterval.Ticks;
+        return remainder < 0 ? remainder + subInterval.Ticks : remainder;
     }
 }
