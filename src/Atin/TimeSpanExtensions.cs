@@ -73,6 +73,8 @@ public static class TimeSpanExtensions
     /// <param name="timeSpan">The original <see cref="TimeSpan"/> to round.</param>
     /// <param name="subInterval">The interval to which the value should be rounded.</param>
     /// <returns>The rounded <see cref="TimeSpan"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The interval is not positive.</exception>
+    /// <exception cref="OverflowException">The result is out of the <see cref="TimeSpan"/> range.</exception>
     public static TimeSpan RoundTo(this TimeSpan timeSpan, TimeSpan subInterval)
     {
         long excess = Excess(timeSpan, subInterval);
@@ -85,6 +87,8 @@ public static class TimeSpanExtensions
     /// <param name="timeSpan">The original <see cref="TimeSpan"/> to round.</param>
     /// <param name="subInterval">The interval to which the value should be rounded down.</param>
     /// <returns>The rounded-down <see cref="TimeSpan"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The interval is not positive.</exception>
+    /// <exception cref="OverflowException">The result is out of the <see cref="TimeSpan"/> range.</exception>
     public static TimeSpan RoundDown(this TimeSpan timeSpan, TimeSpan subInterval)
     {
         return timeSpan - TimeSpan.FromTicks(Excess(timeSpan, subInterval));
@@ -94,6 +98,8 @@ public static class TimeSpanExtensions
     /// <param name="timeSpan">The original <see cref="TimeSpan"/> to round.</param>
     /// <param name="subInterval">The interval to which the value should be rounded up.</param>
     /// <returns>The rounded-up <see cref="TimeSpan"/>.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The interval is not positive.</exception>
+    /// <exception cref="OverflowException">The result is out of the <see cref="TimeSpan"/> range.</exception>
     public static TimeSpan RoundUp(this TimeSpan timeSpan, TimeSpan subInterval)
     {
         long excess = Excess(timeSpan, subInterval);
@@ -103,7 +109,15 @@ public static class TimeSpanExtensions
     // Ticks above the closest lower multiple of the interval; the remainder operator alone gives a negative value for a negative time span.
     private static long Excess(TimeSpan timeSpan, TimeSpan subInterval)
     {
-        long remainder = timeSpan.Ticks % subInterval.Ticks;
-        return remainder < 0 ? remainder + subInterval.Ticks : remainder;
+        long step = PositiveTicks(subInterval, nameof(subInterval));
+        long remainder = timeSpan.Ticks % step;
+        return remainder < 0 ? remainder + step : remainder;
+    }
+
+    internal static long PositiveTicks(TimeSpan interval, string paramName)
+    {
+        return interval > TimeSpan.Zero
+            ? interval.Ticks
+            : throw new ArgumentOutOfRangeException(paramName, interval, "The interval must be positive.");
     }
 }

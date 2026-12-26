@@ -125,4 +125,17 @@ public class TimeSpanExtensionsTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => TimeSpan.FromSeconds(-5).ToAtin());
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    public void Round_NotPositiveInterval_Exception(int minutes)
+    {
+        var timeSpan = new TimeSpan(5, 12, 45);
+        var interval = TimeSpan.FromMinutes(minutes);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => timeSpan.RoundTo(interval));
+        Assert.Throws<ArgumentOutOfRangeException>(() => timeSpan.RoundDown(interval));
+        Assert.Throws<ArgumentOutOfRangeException>(() => timeSpan.RoundUp(interval));
+    }
 }

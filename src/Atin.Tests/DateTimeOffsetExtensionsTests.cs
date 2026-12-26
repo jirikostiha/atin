@@ -54,4 +54,17 @@ public class DateTimeOffsetExtensionsTests
         Assert.Equal(dateTime.Offset, result.Offset);
         Assert.Equal(DateTimeOffset.MinValue, DateTimeOffset.MinValue.RoundUp(TimeSpan.MaxValue));
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    public void Round_NotPositiveInterval_Exception(int minutes)
+    {
+        var dateTime = new DateTimeOffset(2024, 01, 14, 5, 12, 45, default);
+        var interval = TimeSpan.FromMinutes(minutes);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => dateTime.RoundTo(interval));
+        Assert.Throws<ArgumentOutOfRangeException>(() => dateTime.RoundDown(interval));
+        Assert.Throws<ArgumentOutOfRangeException>(() => dateTime.RoundUp(interval));
+    }
 }
