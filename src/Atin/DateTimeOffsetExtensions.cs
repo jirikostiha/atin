@@ -2,7 +2,7 @@ using System;
 
 namespace Atin;
 
-/// <summary>Provides extension methods for the <see cref="DateTimeOffset"/> class.</summary>
+/// <summary>Provides extension methods for the <see cref="DateTimeOffset"/> struct.</summary>
 public static class DateTimeOffsetExtensions
 {
     /// <summary>Round dateTime value to begin or end of interval.</summary>

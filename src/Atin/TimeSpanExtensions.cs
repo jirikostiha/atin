@@ -3,12 +3,12 @@ using System.Text;
 
 namespace Atin;
 
-/// <summary>Provides extension methods for the <see cref="TimeSpan"/> class.</summary>
+/// <summary>Provides extension methods for the <see cref="TimeSpan"/> struct.</summary>
 public static class TimeSpanExtensions
 {
     /// <summary>
     /// Converts a <see cref="TimeSpan"/> object to a custom formatted string in the "Atin" format.
-    /// The format includes weeks (W), days (D), hours (H), minutes (M), and seconds (S).
+    /// The format includes weeks (W), days (D), hours (H), minutes (M), and seconds (S); a fraction of a second is dropped.
     /// </summary>
     /// <param name="timeSpan">The <see cref="TimeSpan"/> instance to convert.</param>
     /// <returns>A string representing the time span in the "Atin" format (e.g., "W2D3H4M5S6").</returns>
