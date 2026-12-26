@@ -39,31 +39,31 @@ public static class TimeSpanExtensions
         // Append weeks, if any.
         if (weeks > 0)
         {
-            result.Append($"W{weeks}");
+            result.Append('W').Append(weeks);
         }
 
         // Append days, if any.
         if (days > 0)
         {
-            result.Append($"D{days}");
+            result.Append('D').Append(days);
         }
 
         // Append hours, if any.
         if (hours > 0)
         {
-            result.Append($"H{hours}");
+            result.Append('H').Append(hours);
         }
 
         // Append minutes, if any.
         if (minutes > 0)
         {
-            result.Append($"M{minutes}");
+            result.Append('M').Append(minutes);
         }
 
         // Append seconds or default to seconds if no other units were added.
         if (seconds > 0 || result.Length == 0) // Always include seconds if no other units were added.
         {
-            result.Append($"S{seconds}");
+            result.Append('S').Append(seconds);
         }
 
         return result.ToString();
