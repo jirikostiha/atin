@@ -4,10 +4,6 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
-  </ItemGroup>
-
   <!-- Tests -->
   <ItemGroup>
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
