@@ -170,6 +170,26 @@ public class AtinParserTests
     }
 
     [Theory]
+    [InlineData("H00000000000000000000001", 3600)]
+    [InlineData("s1W1S2", 604803)]
+    public void Parse_LeadingZerosAndRepeatedUnits(string input, int expectedSeconds)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(expectedSeconds), AtinParser.Parse(input));
+    }
+
+    [Theory]
+    [InlineData("H\u0663")]
+    [InlineData("H2\u0663")]
+    [InlineData("H1HM2")]
+    [InlineData("H1\tM2")]
+    [InlineData("S99999999999999999999999")]
+    public void TryParse_MalformedQuantityOrSeparator_False(string input)
+    {
+        Assert.False(AtinParser.TryParse(input, out var result));
+        Assert.Equal(TimeSpan.Zero, result);
+    }
+
+    [Theory]
     [InlineData("H2 M3", true)]
     [InlineData("H2  M3", true)]
     [InlineData(" H2M3", false)]
