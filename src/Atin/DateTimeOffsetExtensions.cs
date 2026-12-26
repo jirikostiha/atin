@@ -22,7 +22,10 @@ public static class DateTimeOffsetExtensions
     /// <summary>Round dateTime value to end of the interval.</summary>
     public static DateTimeOffset RoundUp(this DateTimeOffset dateTime, TimeSpan interval)
     {
-        long ticks = (dateTime.Ticks + interval.Ticks - 1) / interval.Ticks * interval.Ticks;
+        long ticks = dateTime.Ticks / interval.Ticks * interval.Ticks;
+        if (ticks != dateTime.Ticks)
+            ticks += interval.Ticks;
+
         return new DateTimeOffset(ticks, dateTime.Offset);
     }
 }

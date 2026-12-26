@@ -34,4 +34,24 @@ public class DateTimeOffsetExtensionsTests
 
         Assert.Equal(new DateTimeOffset(2024, 01, 14, 5, 15, 00, default), result);
     }
+
+    [Fact]
+    public void RoundUp_IntervalBeyondDateRange_Exception()
+    {
+        var dateTime = new DateTimeOffset(2024, 01, 14, 5, 12, 45, default);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => dateTime.RoundUp(TimeSpan.MaxValue));
+    }
+
+    [Fact]
+    public void RoundUp_DateOnBoundary_Unchanged()
+    {
+        var dateTime = new DateTimeOffset(2024, 01, 14, 5, 10, 00, TimeSpan.FromHours(2));
+
+        var result = dateTime.RoundUp(TimeSpan.FromMinutes(5));
+
+        Assert.Equal(dateTime, result);
+        Assert.Equal(dateTime.Offset, result.Offset);
+        Assert.Equal(DateTimeOffset.MinValue, DateTimeOffset.MinValue.RoundUp(TimeSpan.MaxValue));
+    }
 }
