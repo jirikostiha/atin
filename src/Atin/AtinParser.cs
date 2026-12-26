@@ -1,15 +1,10 @@
 using System;
-using System.Globalization;
-using System.Text.RegularExpressions;
 
 namespace Atin;
 
 /// <summary>Parses alphanumeric time interval notation (e.g. "W1D2H3M4S5") into <see cref="TimeSpan"/>.</summary>
 public static class AtinParser
 {
-    // Matches the whole input: unit letters (W/D/H/M/S, case-insensitive), each followed by its digits, with optional spaces between them.
-    private static readonly Regex s_regex = new(@"^(?:(?:(?<=\d) +)?([WwDdHhMmSs])(\d+))+$", RegexOptions.Compiled);
-
     private static readonly long s_maxSeconds = TimeSpan.MaxValue.Ticks / TimeSpan.TicksPerSecond;
 
     /// <summary>Parses a time string and returns the equivalent <see cref="TimeSpan"/>.</summary>
@@ -56,21 +51,16 @@ public static class AtinParser
             return false;
         }
 
-        var match = s_regex.Match(input);
-        if (!match.Success)
-            return false;
-
-        var units = match.Groups[1].Captures;
-        var quantities = match.Groups[2].Captures;
-
+        // The input ends with a digit, so neither the spaces nor a unit letter can be its last character.
         long totalSeconds = 0;
-        for (int i = 0; i < units.Count; i++)
+        int index = 0;
+        while (index < input.Length)
         {
-            if (!long.TryParse(quantities[i].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity))
-                return false;
+            // Spaces are allowed only between the units, not at the start.
+            while (index > 0 && input[index] == ' ')
+                index++;
 
-            var unit = units[i].Value[0];
-            var unitSeconds = unit switch
+            var unitSeconds = input[index++] switch
             {
                 'W' or 'w' => 604800L,
                 'D' or 'd' => 86400L,
@@ -80,11 +70,15 @@ public static class AtinParser
                 _ => -1L,
             };
 
-            if (unitSeconds < 0)
-            {
-                if (throwOnError)
-                    throw new ArgumentException($"Invalid time unit: {unit}", nameof(input));
+            if (unitSeconds < 0 || input[index] is < '0' or > '9')
                 return false;
+
+            long quantity = 0;
+            for (; index < input.Length && input[index] is >= '0' and <= '9'; index++)
+            {
+                quantity = quantity * 10 + (input[index] - '0');
+                if (quantity > s_maxSeconds)
+                    return false;
             }
 
             if (quantity > (s_maxSeconds - totalSeconds) / unitSeconds)
