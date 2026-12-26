@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="src/Atin/icon.png" alt="ATIN" width="50"/>
-</p>
-
-# Alphanumeric Time Interval Notation (ATIN)
+# ![Icon](https://raw.githubusercontent.com/jirikostiha/atin/main/src/Atin/icon-48.png) Alphanumeric Time Interval Notation (ATIN)
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/atin)
 ![GitHub code size](https://img.shields.io/github/languages/code-size/jirikostiha/atin)
@@ -63,4 +59,4 @@ ts.RoundUp(five);   // 05:15:00
 
 ## License
 
-[MIT NON-AI License](LICENSE) — it forbids using the project for AI training. The copyright holder reserves the right to text and data mining under Article 4(3) of Directive (EU) 2019/790.
+[MIT NON-AI License](https://github.com/jirikostiha/atin/blob/main/LICENSE) — it forbids using the project for AI training. The copyright holder reserves the right to text and data mining under Article 4(3) of Directive (EU) 2019/790.
