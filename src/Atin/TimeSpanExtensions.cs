@@ -18,20 +18,8 @@ public static class TimeSpanExtensions
         if (timeSpan < TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(nameof(timeSpan), timeSpan, "A negative time span has no Atin format.");
 
-        long totalSeconds = timeSpan.Ticks / TimeSpan.TicksPerSecond;
-
-        // Calculate weeks, days, hours, minutes, and seconds from the total seconds.
-        long weeks = totalSeconds / 604800; // 604800 seconds in a week
-        totalSeconds %= 604800;
-
-        long days = totalSeconds / 86400;   // 86400 seconds in a day
-        totalSeconds %= 86400;
-
-        long hours = totalSeconds / 3600;   // 3600 seconds in an hour
-        totalSeconds %= 3600;
-
-        long minutes = totalSeconds / 60;   // 60 seconds in a minute
-        long seconds = totalSeconds % 60;   // remaining seconds
+        int weeks = timeSpan.Days / 7;
+        int days = timeSpan.Days % 7;
 
         // Use StringBuilder to construct the output string.
         var result = new StringBuilder();
@@ -49,21 +37,21 @@ public static class TimeSpanExtensions
         }
 
         // Append hours, if any.
-        if (hours > 0)
+        if (timeSpan.Hours > 0)
         {
-            result.Append('H').Append(hours);
+            result.Append('H').Append(timeSpan.Hours);
         }
 
         // Append minutes, if any.
-        if (minutes > 0)
+        if (timeSpan.Minutes > 0)
         {
-            result.Append('M').Append(minutes);
+            result.Append('M').Append(timeSpan.Minutes);
         }
 
         // Append seconds or default to seconds if no other units were added.
-        if (seconds > 0 || result.Length == 0) // Always include seconds if no other units were added.
+        if (timeSpan.Seconds > 0 || result.Length == 0) // Always include seconds if no other units were added.
         {
-            result.Append('S').Append(seconds);
+            result.Append('S').Append(timeSpan.Seconds);
         }
 
         return result.ToString();
