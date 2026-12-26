@@ -17,9 +17,15 @@ public static class AtinParser
         if (input is null)
             throw new ArgumentNullException(nameof(input));
 
-        return TryParseCore(input, throwOnError: true, out var result)
-            ? result
-            : throw new ArgumentException("Input format is invalid.", nameof(input));
+        if (TryParse(input, out var result))
+            return result;
+
+        // An empty input is valid, so an invalid one has a last character.
+        throw new ArgumentException(
+            char.IsDigit(input[input.Length - 1])
+                ? "Input format is invalid."
+                : "The last character of the input must be a digit.",
+            nameof(input));
     }
 
     /// <summary>Tries to parse the time string.</summary>
@@ -28,28 +34,16 @@ public static class AtinParser
     /// <returns><c>true</c> if the input string was successfully parsed; otherwise <c>false</c>.</returns>
     public static bool TryParse(string? input, out TimeSpan result)
     {
-        if (input is null)
-        {
-            result = TimeSpan.Zero;
-            return false;
-        }
-
-        return TryParseCore(input, throwOnError: false, out result);
-    }
-
-    private static bool TryParseCore(string input, bool throwOnError, out TimeSpan result)
-    {
         result = TimeSpan.Zero;
+
+        if (input is null)
+            return false;
 
         if (input.Length == 0)
             return true;
 
         if (!char.IsDigit(input[input.Length - 1]))
-        {
-            if (throwOnError)
-                throw new ArgumentException("The last character of the input must be a digit.", nameof(input));
             return false;
-        }
 
         // The input ends with a digit, so neither the spaces nor a unit letter can be its last character.
         long totalSeconds = 0;
