@@ -26,7 +26,7 @@ dotnet add package Atin
 ## Quick Navigation
 
 - [API Reference](api/index.md) - Full reference documentation for all types and extension methods.
-- [GitHub Repository](https://github.com/jirikostiha/atin) - Source code, issues, and discussions.
+- [GitHub Repository](https://github.com/jirikostiha/atin) - Source code and issues.
 
 ---
 
